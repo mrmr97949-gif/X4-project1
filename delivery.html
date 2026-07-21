@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="title">مطعم X4 | الفخامة المطلقة</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <header class="glass-header">
+        <div class="container d-flex justify-content-between align-items-center">
+            <h1 class="logo m-0">X<span>4</span></h1>
+            <nav>
+                <ul class="nav-links m-0 p-0 d-flex gap-4">
+                    <li><a href="index.html" data-i18n="nav_home" target="_blank">الرئيسية</a></li>
+                    <li><a href="about.html" data-i18n="nav_about" target="_blank">قصتنا</a></li>
+                    <li><a href="menu.html" data-i18n="nav_menu" target="_blank">القائمة الذهبية</a></li>
+                    <li><a href="location.html" data-i18n="nav_location" target="_blank">موقعنا</a></li>
+                    <li><a href="reservation.html" data-i18n="nav_book" target="_blank">الحجز</a></li>
+                    <li><a href="delivery.html" data-i18n="nav_del" target="_blank">طلبات التوصيل</a></li>
+                </ul>
+            </nav>
+            <div class="header-controls d-flex align-items-center gap-3">
+                <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
+                    <span class="icon">☀️</span>
+                </button>
+                <select id="lang-switch" class="lang-select">
+                    <option value="ar">العربية</option>
+                    <option value="en">English</option>
+                    <option value="fr">Français</option>
+                    <option value="de">Deutsch</option>
+                </select>
+                <div class="hamburger" id="hamburger-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="delivery" class="delivery-section py-5 hidden">
+        <div class="container my-5">
+            <h2 class="section-title text-center mb-5" data-i18n="del_title">التوصيل للمنزل</h2>
+            <div class="glass-form-container mx-auto">
+                <form id="deliveryForm" class="glass-form">
+
+                    <div class="input-group mb-4 position-relative">
+                        <input type="tel" id="customerPhone" class="w-100 text-start" required
+                            placeholder="رقم الهاتف للتواصل " :rtl; data-i18n-placeholder="del_phone"
+                            style="direction: ltr;">
+                    </div>
+
+                    <div class="input-group mb-4 position-relative">
+                        <select id="deliveryArea" class="w-100 custom-select" required>
+                            <option value="" disabled selected data-i18n="del_area">اختر المنطقة</option>
+                            <option value="Abu Rummaneh" data-i18n="area_1">أبو رمانة</option>
+                            <option value="Al-Malki" data-i18n="area_2">المالكي</option>
+                            <option value="Al-Mazzah" data-i18n="area_3">المزة</option>
+                            <option value="Kafersouseh" data-i18n="area_4">كفرسوسة</option>
+                            <option value="Dummar" data-i18n="area_5">مشروع دمر</option>
+                            <option value="Jaramana" data-i18n="area_6">جرمانا</option>
+                            <option value="Bab Tuma" data-i18n="area_7">باب توما</option>
+                            <option value="Al-Qassaa" data-i18n="area_8">القصاع</option>
+                            <option value="Al-Midan" data-i18n="area_9">الميدان</option>
+                            <option value="Rukn Al-Din" data-i18n="area_10">ركن الدين</option>
+                            <option value="Al-Muhajireen" data-i18n="area_11">المهاجرين</option>
+                            <option value="Baramkeh" data-i18n="area_12">البرامكة</option>
+                            <option value="Al-Roda" data-i18n="area_13">الروضة</option>
+                            <option value="Sarouja" data-i18n="area_14">ساروجة</option>
+                            <option value="Al-Qanawat" data-i18n="area_15">القنوات</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group mb-4 position-relative">
+                        <input type="text" id="detailedAddress" class="w-100" required
+                            placeholder="العنوان التفصيلي (الشارع، البناء، الطابق)" data-i18n-placeholder="del_address">
+                    </div>
+
+                    <div class="input-group mb-4 position-relative">
+                        <select id="deliveryItem" class="w-100 custom-select" required>
+                            <option value="" disabled selected data-i18n="del_item">اختر الطبق</option>
+
+                            <optgroup label="مقبلات" data-i18n-label="cat_starters">
+                                <option value="450" data-i18n="opt_st1">لؤلؤ الكافيار الملكي - $450</option>
+                                <option value="120" data-i18n="opt_st2">حساء الكمأة الذهبي - $120</option>
+                                <option value="150" data-i18n="opt_st3">كارباتشيو الواغيو - $150</option>
+                                <option value="180" data-i18n="opt_st4">كبد الأوز (فوا جرا) - $180</option>
+                                <option value="95" data-i18n="opt_st5">بوراتا مدخنة - $95</option>
+                                <option value="85" data-i18n="opt_st6">سلطة الأوركيد - $85</option>
+                            </optgroup>
+
+                            <optgroup label="أطباق رئيسية" data-i18n-label="cat_mains">
+                                <option value="250" data-i18n="opt_mn1">ستيك الذهب المرصع - $250</option>
+                                <option value="180" data-i18n="opt_mn2">سيمفونية الكمأة - $180</option>
+                                <option value="210" data-i18n="opt_mn3">أضلاع الضأن الملكية - $210</option>
+                                <option value="190" data-i18n="opt_mn4">صدر البط البري - $190</option>
+                                <option value="320" data-i18n="opt_mn5">توماهوك العملاق - $320</option>
+                                <option value="160" data-i18n="opt_mn6">عجل ميلانيز - $160</option>
+                            </optgroup>
+
+                            <optgroup label="بحريات" data-i18n-label="cat_seafood">
+                                <option value="320" data-i18n="opt_sf1">سلمون الأورورا - $320</option>
+                                <option value="195" data-i18n="opt_sf2">أخطبوط الجمر - $195</option>
+                                <option value="280" data-i18n="opt_sf3">القد الأسود الياباني - $280</option>
+                                <option value="410" data-i18n="opt_sf4">أرجل السلطعون الملكي - $410</option>
+                                <option value="170" data-i18n="opt_sf5">محار الإسكالوب - $170</option>
+                                <option value="390" data-i18n="opt_sf6">لوبستر ثيرميدور - $390</option>
+                            </optgroup>
+
+                            <optgroup label="حلويات" data-i18n-label="cat_desserts">
+                                <option value="110" data-i18n="opt_ds1">ماسة الشوكولاتة - $110</option>
+                                <option value="85" data-i18n="opt_ds2">ماكارون الذهب - $85</option>
+                                <option value="90" data-i18n="opt_ds3">بانا كوتا الزعفران - $90</option>
+                                <option value="95" data-i18n="opt_ds4">تارت التوت الملكي - $95</option>
+                                <option value="105" data-i18n="opt_ds5">ميل فوي الفانيليا - $105</option>
+                                <option value="80" data-i18n="opt_ds6">تيراميسو الإسبريسو - $80</option>
+                            </optgroup>
+
+                            <optgroup label="مشروبات" data-i18n-label="cat_drinks">
+                                <option value="65" data-i18n="opt_dr1">إكسير الزعفران - $65</option>
+                                <option value="45" data-i18n="opt_dr2">ليموناضة الورد الشامي - $45</option>
+                                <option value="55" data-i18n="opt_dr3">موهيتو الزمرد - $55</option>
+                                <option value="60" data-i18n="opt_dr4">المحيط الأزرق - $60</option>
+                                <option value="40" data-i18n="opt_dr5">قهوة X4 المختصة - $40</option>
+                                <option value="85" data-i18n="opt_dr6">الفقاعات الفاخرة - $85</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div id="receiptBox" class="p-4 mt-4 mb-4 d-none"
+                        style="background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-color); border-radius: 15px;">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted" data-i18n="del_order_price">سعر الطبق:</span>
+                            <strong id="resItemPrice" class="text-white">$0</strong>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-muted" data-i18n="del_fee">أجرة التوصيل:</span>
+                            <strong class="text-success" data-i18n="del_free">مجاني</strong>
+                        </div>
+                        <hr style="border-color: var(--border-color);">
+                        <div class="d-flex justify-content-between mt-3">
+                            <span class="fs-5 fw-bold text-white" data-i18n="del_total">الإجمالي:</span>
+                            <strong id="resTotal" class="fs-5" style="color: var(--gold-primary);">$0</strong>
+                        </div>
+                    </div>
+
+
+                    <button type="submit" id="confirmDeliveryBtn" class="glow-btn form-btn w-100"
+                        data-i18n="del_confirm">تأكيد الطلب</button>
+
+                    <p id="deliveryMessage" class="form-message mt-4"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer py-5 hidden">
+        <div class="container">
+            <div class="footer-top border-bottom border-secondary pb-4">
+                <div class="footer-brand">
+                    <h1 class="logo mb-2">X<span>4</span></h1>
+                    <p class="text-muted m-0" data-i18n="footer_desc">الفخامة ليست خياراً، بل أسلوب حياة.</p>
+                </div>
+                <div class="footer-social">
+                    <a href="#">Instagram</a>
+                    <a href="#">x</a>
+                    <a href="#">LinkedIn</a>
+                </div>
+            </div>
+            <div class="text-center pt-4">
+                <p class="text-muted m-0" data-i18n="footer_copy">© 2026 مطعم X4. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="main.js"></script>
+
+</body>
+
+</html>

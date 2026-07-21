@@ -1,0 +1,479 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+
+/* ==========================================================================
+   1. Design System & Variables
+   قررت استخدام الـ CSS Variables هنا لبناء نظام تصميم متماسك. 
+   هذا يسهل عليّ تغيير الهوية البصرية كاملة مستقبلاً بتعديل سطر واحد فقط.
+   ========================================================================== */
+:root {
+    /* اخترت درجة الإسبريسو الداكنة بدلاً من الأسود الصريح لتقليل إجهاد العين وإبراز صور الطعام */
+    --gold-primary: #d4af37;
+    --gold-glow: rgba(212, 175, 55, 0.4);
+    
+    --bg-dark: #12100e;      
+    --bg-alt: #1a1714;       
+    --bg-card: #24201c;      
+    --glass-bg: rgba(18, 16, 14, 0.85); /* تأثير الزجاج لدمج العناصر مع الخلفية بنعومة */
+    
+    --text-white: #f5f0eb;   
+    --text-muted: #9e9287;   
+    
+    --border-color: rgba(212, 175, 55, 0.2);
+    --input-border: #3d3630;
+}
+
+/* الوضع البلاتيني: تعمدت عدم استخدام اللون الأبيض النقي (#FFF) لأنه مزعج بصرياً 
+   في المواقع الفاخرة. استبدلته بدرجات التيتانيوم المعدني الفاخر.
+*/
+[data-theme="light"] {
+    --gold-primary: #a88222; 
+    --gold-glow: rgba(168, 130, 34, 0.3);
+    
+    --bg-dark: #b5bcc4;      
+    --bg-alt: #a3abb5;       
+    --bg-card: #c1c8d1;      
+    --glass-bg: rgba(181, 188, 196, 0.85); 
+    
+    --text-white: #15191e;   
+    --text-muted: #4e5660;   
+    
+    --border-color: rgba(21, 25, 30, 0.15); 
+    --input-border: #8b95a1;
+}
+
+/* تعديل تباين الظلال بناءً على الثيم لضمان وضوح الكروت (Accessibility) */
+[data-theme="light"] .card-inner { 
+    box-shadow: 0 15px 35px rgba(21, 25, 30, 0.15); 
+    border: 1px solid rgba(21, 25, 30, 0.1);
+}
+
+[data-theme="light"] .glow-btn {
+    background-color: #15191e;
+    color: var(--gold-primary);
+    border-color: #15191e;
+}
+[data-theme="light"] .glow-btn:hover {
+    background-color: var(--gold-primary);
+    color: #15191e;
+    box-shadow: 0 10px 20px rgba(168, 130, 34, 0.4);
+}
+
+[data-theme="light"] .card-inner h3 { color: #15191e; }
+[data-theme="light"] .custom-select option,
+[data-theme="light"] .custom-select optgroup {
+    background-color: #c1c8d1;
+    color: #15191e;
+}
+
+/* هندسة رسائل النظام: استخدمت لون الثيم للحفاظ على تناسق الـ UI */
+.form-message { 
+    display: none; 
+    color: var(--gold-primary); 
+    background-color: var(--bg-alt); 
+    padding: 15px; 
+    border: 1px dashed var(--gold-primary); 
+    border-radius: 10px; 
+    text-align: center; 
+    font-weight: 700;
+}
+
+[data-theme="light"] .card-inner { box-shadow: 0 10px 30px rgba(46, 38, 32, 0.1); }
+[data-theme="light"] img { filter: brightness(0.95) contrast(1.1); }
+
+/* ==========================================================================
+   2. Base Styles & Typography
+   ========================================================================== */
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    overflow-x: hidden; /* لمنع السكرول الأفقي المزعج على الجوالات */
+    font-family: 'Tajawal', sans-serif;
+    cursor: none; /* إخفاء مؤشر الماوس الافتراضي لتشغيل المؤشر المخصص */
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+a { text-decoration: none; }
+h1, h2, h3, h4, h5, p { margin: 0; }
+
+.text-muted { color: var(--text-muted) !important; } 
+
+/* تخصيص شريط التمرير ليناسب هوية الموقع */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: var(--gold-primary); border-radius: 10px; }
+
+/* ==========================================================================
+   3. Custom Cursor Interaction
+   برمجت هذا المؤشر المزدوج لإعطاء طابع تفاعلي ديناميكي (Micro-interaction)
+   ========================================================================== */
+.cursor-dot {
+    width: 8px; height: 8px;
+    background-color: var(--gold-primary);
+    border-radius: 50%; position: fixed;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s, background-color 0.3s;
+}
+
+.cursor-outline {
+    width: 40px; height: 40px;
+    border: 2px solid var(--gold-primary);
+    border-radius: 50%; position: fixed;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 15px var(--gold-glow);
+    transition: transform 0.15s ease-out, width 0.3s, height 0.3s, background-color 0.3s, border-color 0.3s;
+}
+
+/* تفاعل المؤشر عند المرور فوق الروابط والأزرار */
+body.hovered .cursor-dot { width: 0px; height: 0px; opacity: 0; }
+body.hovered .cursor-outline {
+    width: 80px; height: 80px;
+    background-color: rgba(212, 175, 55, 0.1);
+    border-color: var(--gold-primary);
+    box-shadow: 0 0 30px var(--gold-glow);
+}
+
+/* ==========================================================================
+   4. Glassmorphism Navigation
+   استخدمت تأثير الزجاج لتوضيح المحتوى خلف الـ Header أثناء السكرول
+   ========================================================================== */
+.glass-header {
+    position: fixed; width: 100%; top: 0; left: 0;
+    padding: 15px 0; background: var(--glass-bg);
+    backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border-color); z-index: 1000;
+}
+
+.logo { font-size: 2.2rem; font-weight: 800; color: var(--text-white); }
+.logo span { color: var(--gold-primary); text-shadow: 0 0 12px var(--gold-glow); }
+
+.nav-links { list-style: none; }
+.nav-links a {
+    color: var(--text-white); font-size: 1.1rem; font-weight: 700;
+    transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--gold-primary); }
+
+.theme-btn {
+    background: transparent; border: 1px solid var(--border-color);
+    border-radius: 50%; width: 40px; height: 40px;
+    display: flex; justify-content: center; align-items: center;
+    color: var(--text-white); font-size: 1.2rem;
+    transition: all 0.3s; cursor: none;
+}
+.theme-btn:hover { background: var(--gold-primary); color: var(--bg-dark); }
+
+.lang-select {
+    background: var(--bg-card); color: var(--text-white);
+    border: 1px solid var(--border-color); padding: 8px 12px;
+    border-radius: 8px; font-weight: bold; outline: none; cursor: none;
+}
+
+/* ==========================================================================
+   5. Layout Components
+   ========================================================================== */
+.hero {
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3') center/cover no-repeat;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+}
+.hero-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(10, 9, 8, 0.7), var(--bg-dark)); 
+}
+.hero-content { z-index: 2; }
+.hero-content h2 { font-size: clamp(3rem, 6vw, 5.5rem); color: var(--gold-primary); font-weight: 900; }
+.hero-content p { font-size: clamp(1.2rem, 3vw, 1.6rem); color: var(--text-white); max-width: 800px; margin: 0 auto; }
+
+.glow-btn {
+    display: inline-block; padding: 16px 45px;
+    font-size: 1.15rem; background: transparent; color: var(--gold-primary);
+    border: 2px solid var(--gold-primary); border-radius: 50px;
+    font-weight: bold; position: relative; transition: all 0.4s;
+}
+.glow-btn:hover { 
+    background: var(--gold-primary); color: var(--bg-card); 
+    box-shadow: 0 0 30px var(--gold-glow); transform: translateY(-3px); 
+}
+
+.about-section, .location-section, .delivery-section { background-color: var(--bg-alt); }
+.section-title { font-size: 3rem; color: var(--gold-primary); font-weight: 800; }
+.text-gold { color: var(--gold-primary); }
+.about-text p { font-size: 1.15rem; color: var(--text-muted); line-height: 1.9; margin-bottom: 20px; }
+
+.stat-item {
+    padding: 15px 30px; border-radius: 10px; background: var(--bg-card);
+    text-align: center; border: 1px solid var(--border-color);
+}
+html[dir="rtl"] .stat-item { border-left: 3px solid var(--gold-primary); }
+html[dir="ltr"] .stat-item { border-right: 3px solid var(--gold-primary); }
+.stat-number { display: block; font-size: 2.5rem; color: var(--gold-primary); font-weight: bold; }
+.stat-label { color: var(--text-muted); font-weight: 500; }
+
+.image-wrapper { border-radius: 20px; overflow: hidden; border: 1px solid var(--border-color); }
+.image-wrapper img { height: 450px; object-fit: cover; transition: transform 0.6s ease; }
+.image-wrapper:hover img { transform: scale(1.05); }
+
+/* ==========================================================================
+   6. 3D Tilt Cards (Menu Layer)
+   اعتمدت هنا على طبقات متعددة (Pseudo-elements) لخلق توهج خلفي يعطي 
+   إحساس بأن البطاقة تطفو في الفضاء
+   ========================================================================== */
+.menu-section { background-color: var(--bg-dark); }
+.filter-btn {
+    background: transparent; color: var(--text-white); border: 1px solid var(--border-color);
+    padding: 10px 25px; border-radius: 30px; font-size: 1.05rem; transition: 0.3s; font-weight: 600;
+}
+.filter-btn.active, .filter-btn:hover { background: var(--gold-primary); color: var(--bg-card); border-color: var(--gold-primary); }
+
+.tilt-card { 
+    height: 460px; 
+    margin: 0 auto; 
+    max-width: 350px;
+    position: relative;
+}
+
+/* توهج الـ Blur المخفي تحت البطاقة ليعمل عند الـ Hover */
+.tilt-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 25px;
+    background: var(--gold-primary);
+    filter: blur(20px);
+    opacity: 0; 
+    transition: opacity 0.4s ease;
+    z-index: 0;
+}
+
+.card-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%; height: 100%;
+    background: var(--bg-card); 
+    border: 1px solid var(--border-color);
+    border-radius: 25px; padding: 25px; text-align: center;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+}
+
+.tilt-card:hover .card-inner {
+    transform: translateY(-2px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+}
+
+.tilt-card:hover::before { opacity: 0.6; }
+
+.card-inner img { width: 100%; height: 270px; object-fit: cover; border-radius: 15px; margin-bottom: 20px; }
+.card-inner h3 { color: var(--text-white); font-size: 1.5rem; margin-bottom: 10px; font-weight: 800; }
+.card-inner p { color: var(--text-muted); font-size: 1rem; height: 50px; font-weight: 500; }
+.price { display: block; font-size: 1.8rem; color: var(--gold-primary); font-weight: bold; }
+
+/* ==========================================================================
+   7. Smart Forms & Floating Labels
+   هذا القسم يمثل حلاً برمجياً متقدماً باستخدام الـ CSS للتحكم بحالة الـ Focus
+   وإجبار النصوص على التمركز الصحيح بناءً على لغة الموقع (RTL vs LTR)
+   ========================================================================== */
+.reservation-section {
+    background: linear-gradient(var(--glass-bg), var(--glass-bg)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3') center/cover fixed;
+}
+.glass-form-container {
+    max-width: 650px; background: var(--glass-bg);
+    border: 1px solid var(--border-color); border-radius: 30px;
+    backdrop-filter: blur(15px); padding: 50px; margin: 0 auto;
+}
+
+.input-group input, .form-group input {
+    padding: 15px 10px; background: transparent; width: 100%;
+    border: none; border-bottom: 2px solid var(--input-border);
+    color: var(--text-white); font-size: 1.15rem; outline: none; transition: 0.4s; font-weight: 500;
+}
+.input-group input:focus, .form-group input:focus { border-bottom-color: var(--gold-primary); }
+
+/* إخفاء البلايس هولدر الأساسي لتنجح خدعة الطفو */
+/* .float-input::placeholder { color: transparent !important; } */
+
+/* الحالة الافتراضية للنص داخل الحقل */
+.float-label {
+    position: absolute; 
+    top: 15px;
+    color: var(--text-muted); 
+    font-size: 1.15rem; 
+    font-weight: 500;
+    pointer-events: none; 
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* الاستماع لحالة الحقل: إذا تم النقر عليه أو كان غير فارغ */
+.float-input:focus ~ .float-label,
+.float-input:not(:placeholder-shown) ~ .float-label {
+    top: -22px; 
+    font-size: 0.9rem;
+    color: var(--gold-primary); 
+    font-weight: bold;
+}
+
+/* هندسة الاتجاهات الديناميكية: يتم التبديل بناءً على وسم <html> */
+html[dir="rtl"] .float-label { right: 10px; left: auto; }
+html[dir="rtl"] .float-input:focus ~ .float-label,
+html[dir="rtl"] .float-input:not(:placeholder-shown) ~ .float-label { right: 0; left: auto; }
+
+html[dir="ltr"] .float-label { left: 10px; right: auto; }
+html[dir="ltr"] .float-input:focus ~ .float-label,
+html[dir="ltr"] .float-input:not(:placeholder-shown) ~ .float-label { left: 0; right: auto; }
+
+/* تخصيص مؤشر التقويم ليظهر بوضوح في الوضع الداكن والفاتح */
+.date-en { direction: ltr !important; text-align: right !important; }
+[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); }
+[data-theme="light"] input[type="date"]::-webkit-calendar-picker-indicator { filter: none; }
+
+/* Custom Select Dropdown Restyling */
+.custom-select {
+    background-color: transparent; color: var(--text-white); width: 100%;
+    border: none; border-bottom: 2px solid var(--input-border);
+    padding: 15px 10px; outline: none; cursor: pointer;
+    appearance: none; -webkit-appearance: none; font-size: 1.1rem; font-weight: 600;
+}
+.custom-select:focus { border-bottom-color: var(--gold-primary); }
+.custom-select option { background-color: var(--bg-card); color: var(--text-white); padding: 10px; }
+
+.custom-select optgroup {
+    background-color: var(--bg-alt); color: var(--gold-primary);
+    font-weight: 800; font-size: 1.1rem; padding: 10px 5px;
+    font-family: 'Tajawal', sans-serif;
+}
+
+/* ==========================================================================
+   8. Footer
+   ========================================================================== */
+.main-footer { background-color: var(--bg-dark); border-top: 1px solid var(--border-color); }
+.footer-social a { color: var(--text-white); transition: 0.3s; font-weight: 600; margin: 0 10px;}
+.footer-social a:hover { color: var(--gold-primary); }
+
+
+
+
+/* ==========================================================================
+   9. Observer Animations & Media Queries
+   استخدمت Intersection Observer بدلاً من خصائص السكرول التقليدية لتخفيف الضغط 
+   عن المعالج (Performance Optimization).
+   ========================================================================== */
+.hidden { opacity: 0; transform: translateY(60px); transition: opacity 1.2s ease-out, transform 1.2s ease-out; }
+.show { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 768px) {
+    * { cursor: auto !important; }
+    .cursor-dot, .cursor-outline { display: none !important; } /* إيقاف المؤشر المخصص على الهواتف */
+    .glass-form-container { padding: 30px 20px; }
+    .hero-content h2 { font-size: 2.5rem; }
+    /* ========== */
+    /* إظهار زر الهامبرغر في الجوال */
+    .hamburger {
+        display: flex !important;
+    }
+
+    /* تحويل القائمة العلوية إلى قائمة منسدلة زجاجية */
+    .nav-links {
+        position: absolute;
+        top: 100%; /* تبدأ مباشرة تحت الهيدر */
+        left: 0;
+        width: 100%;
+        background: var(--glass-bg);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border-bottom: 1px solid var(--border-color);
+        
+        /* إعدادات الشكل والاصطفاف */
+        display: flex;
+        flex-direction: column;
+        align-items: 34px;
+        padding: 0; /* يبدأ بصفر حتى لا يأخذ مساحة وهو مغلق */
+        gap: 20px;
+        
+        /* إخفاء القائمة في البداية برمجياً */
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: all 0.4s ease-in-out;
+    }
+
+    /* كلاس التفعيل الذي سيتم إضافته بواسطة الجافاسكربت */
+    .nav-links.active {
+        max-height: 400px; /* طول كافٍ لاستيعاب الروابط */
+        padding: 25px 0;
+        opacity: 1;
+    }
+
+    /* =========================================
+       حركة تحويل الهامبرغر إلى علامة X
+       ========================================= */
+    .hamburger.active span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+        background-color: var(--text-white); /* تغيير اللون عند الفتح (اختياري) */
+    }
+    
+    .hamburger.active span:nth-child(2) {
+        opacity: 0; /* إخفاء الخط الأوسط */
+    }
+    
+    .hamburger.active span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+        background-color: var(--text-white);
+    }
+    /* llllll */
+    
+}
+
+/* ==========================================================================
+   10. RTL/LTR Inputs Normalization
+   توحيد اتجاهات الإدخال برمجياً لتجنب مشاكل الكتابة في اللغات المختلفة
+   ========================================================================== */
+html[dir="rtl"] .input-group input, html[dir="rtl"] .form-group input, html[dir="rtl"] .input-group select { text-align: right !important; direction: rtl; }
+html[dir="ltr"] .input-group input, html[dir="ltr"] .form-group input, html[dir="ltr"] .input-group select { text-align: left !important; direction: ltr; }
+
+/* إخفاء أسهم الأرقام المزعجة في حقول الإدخال */
+input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+
+
+/* =============================================================================
+11. hamburger span 
+تنسيق زر القائمة 
+================================================================================ */
+.hamburger{
+    display: none;
+    cursor:pointer;
+    flex-direction: column;
+justify-content: space-between;
+width: 30px;
+height: 21px;
+z-index:1001;
+
+}
+.hamburger span{
+display: block;
+height: 3px;
+width: 100%;
+background-color: var(--gold-primary);
+border-radius: 3px;
+transition: all 0.3s ease-in-out;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="title">مطعم X4 | الفخامة المطلقة</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <header class="glass-header">
+        <div class="container d-flex justify-content-between align-items-center">
+            <h1 class="logo m-0">X<span>4</span></h1>
+            <nav>
+                <ul class="nav-links m-0 p-0 d-flex gap-4">
+                    <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
+                    <li><a href="about.html" data-i18n="nav_about">قصتنا</a></li>
+                    <li><a href="menu.html" data-i18n="nav_menu">القائمة الذهبية</a></li>
+                    <li><a href="location.html" data-i18n="nav_location">موقعنا</a></li>
+                    <li><a href="reservation.html" data-i18n="nav_book">الحجز</a></li>
+                    <li><a href="delivery.html" data-i18n="nav_del">طلبات التوصيل</a></li>
+                </ul>
+            </nav>
+            <div class="header-controls d-flex align-items-center gap-3">
+                <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
+                    <span class="icon">☀️</span>
+                </button>
+                <select id="lang-switch" class="lang-select">
+                    <option value="ar">العربية</option>
+                    <option value="en">English</option>
+                    <option value="fr">Français</option>
+                    <option value="de">Deutsch</option>
+                </select>
+                <div class="hamburger" id="hamburger-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="menu" class="menu-section py-5">
+        <div class="container mt-5">
+            <h2 class="section-title text-center mb-5 hidden" data-i18n="menu_title">إبداعات الشيف</h2>
+
+            <div class="menu-filters d-flex justify-content-center flex-wrap gap-3 mb-5 hidden">
+                <button class="filter-btn active" data-filter="all" data-i18n="filter_all">الكل</button>
+                <button class="filter-btn" data-filter="starters" data-i18n="filter_starters">مقبلات</button>
+                <button class="filter-btn" data-filter="mains" data-i18n="filter_mains">أطباق رئيسية</button>
+                <button class="filter-btn" data-filter="seafood" data-i18n="filter_seafood">بحريات</button>
+                <button class="filter-btn" data-filter="desserts" data-i18n="filter_desserts">حلويات</button>
+                <button class="filter-btn" data-filter="drinks" data-i18n="filter_drinks">مشروبات</button>
+            </div>
+
+            <div class="row g-4 justify-content-center" id="menu-grid">
+                <div class="col-12 col-md-6 col-lg-4 menu-item-wrapper" data-category="starters">
+                    <div class="tilt-card w-100">
+                        <div class="card-inner"><img src="images/Caviar.jpeg" alt="Caviar">
+                            <h3 data-i18n="st1_title">لؤلؤ الكافيار </h3>
+                            <p data-i18n="st1_desc">كافيار بيلوجا فاخر مع خبز البريوش. </p><span
+                                class="price">$450</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 menu-item-wrapper" data-category="starters">
+                    <div class="tilt-card w-100">
+                        <div class="card-inner"><img src="images/soup.jpeg" alt="Soup">
+                            <h3 data-i18n="st2_title"> حساءالكمأة </h3>
+                            <p data-i18n="st2_desc">حساء كريمي مع شرائح الكمأة السوداء.</p><span
+                                class="price">$120</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 menu-item-wrapper" data-category="starters">
+                    <div class="tilt-card w-100">
+                        <div class="card-inner"><img src="images/carpaccio.jpeg" alt="Carpaccio">
+                            <h3 data-i18n="st3_title">كارباتشيو </h3>
+                            <p data-i18n="st3_desc">شرائح لحم واغيو نية مع زيت الزيتون.</p><span
+                                class="price">$150</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 menu-item-wrapper" data-category="starters">
+                    <div class="tilt-card w-100">
+                        <div class="card-inner"><img src="images/Foie Gras.jpeg" alt="Foie Gras">
+                            <h3 data-i18n="st4_title">كبد الأوز </h3>
+                            <p data-i18n="st4_desc">كبد أوز فرنسي مع تين مكرمل.</p><span class="price">$180</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 menu-item-wrapper" data-category="starters">
+                    <div class="tilt-card w-100">
+                        <div class="card-inner"><img src="images/burrata.jpeg" alt="Burrata">
+                            <h3 data-i18n="st5_title">بوراتا مدخنة</h3>
+                            <p data-i18n="st5_desc">جبنة بوراتا إيطالية مع طماطم كرزية.</p><span
+                                class="price">$95</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 menu-item-wrapper" data-category="starters">
+                    <div class="tilt-card w-100">
+                        <div class="card-inner"><img src="images/salad.jpeg" alt="Salad">
+                            <h3 data-i18n="st6_title">سلطة الأوركيد</h3>
+                            <p data-i18n="st6_desc">أوراق خضراء نادرة مع غبار الذهب.</p><span class="price">$85</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4 menu-item-wrapper" data-category="mains">
+                    <div class="tilt-card w-100">
+                        <div class="card-inner"><img src="images/steak.jpeg" alt="Steak">
+                            <h3 data-i18n="mn1_title">ستيك الذهب </h3>
+                            <p data-i18n="mn1_desc">عجل واغيو مع رقائق الذهب عيار 24.</p><span class="price">$250</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 menu-item-wrapper" data-category="mains">
+                    <div class="tilt-card w-100">
+                        <div class="card-inner"><img src="images/Risotto.jpeg" alt="Risotto">
+                            <h3 data-i18n="mn2_title">سيمفونية الكمأة</h3>
+                            <p data-i18n="mn2_desc">ريزوتو إيطالي أسود مع الكمأة النادرة.</p><span
+                                class="price">$180</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 menu-item-wrapper" data-category="mains">
+                    <div class="tilt-card w-100">
+                        <div class="card-inner"><img src="images/Lamb.jpeg" alt="Lamb">
+                            <h3 data-i18n="mn3_title">أضلاع الضأن الملكية</h3>
+                            <p data-i18n="mn3_desc">أضلاع الأغنام المشوية على فحم السنديان.</p><span
+                                class="price">$210</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 menu-item-wrapper" data-category="mains">
+                    <div class="tilt-card w-100">
+                        <div class="card-inner"><img src="images/Duck.jpeg" alt="Duck">
+                            <h3 data-i18n="mn4_title">صدر البط البري</h3>
+                            <p data-i18n="mn4_desc">مع صلصة البرتقال والزعفران.</p><span class="price">$190</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 menu-item-wrapper" data-category="mains">
+                    <div class="tilt-card w-100">
+                        <div class="card-inner"><img src="images/Tomahawk.jpeg" alt="Tomahawk">
+                            <h3 data-i18n="mn5_title">توماهوك العملاق</h3>
+                            <p data-i18n="mn5_desc">لحم بعظمه معتّق لمدة 45 يوماً.</p><span class="price">$320</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 menu-item-wrapper" data-category="mains">
+                    <div class="tilt-card w-100">
+                        <div class="card-inner"><img src="images/Milanese.jpeg" alt="Milanese">
+                            <h3 data-i18n="mn6_title">عجل ميلانيز</h3>
+                            <p data-i18n="mn6_desc">مغطى بفتات الخبز الإيطالي والبارميزان.</p><span
+                                class="price">$160</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4 menu-item-wrapper" data-category="seafood">
+                    <div class="tilt-card w-100">
+                        <div class="card-inner"><img src="images/Salmon.jpeg" alt="Salmon">
+                            <h3 data-i18n="sf1_title">سلمون الأورورا</h3>
+                            <p data-i18n="sf1_desc">سلمون مدخن بخشب الكرز مع كافيار.</p><span class="price">$320</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 menu-item-wrapper" data-category="seafood">
+                    <div class="tilt-card w-100">
+                        <div class="card-inner"><img src="images/Octopus.jpeg" alt="Octopus">
+                            <h3 data-i18n="sf2_title">أخطبوط الجمر</h3>
+                            <p data-i18n="sf2_desc">أخطبوط مشوي مع صلصة الليمون الحار.</p><span
+                                class="price">$195</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 menu-item-wrapper" data-category="seafood">
+                    <div class="tilt-card w-100">
+                        <div class="card-inner"><img src="images/Black Cod.jpeg" alt="Black Cod">
+                            <h3 data-i18n="sf3_title">القد الأسود الياباني</h3>
+                            <p data-i18n="sf3_desc">متبل بصلصة الميسو لمدة 72 ساعة.</p><span class="price">$280</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 menu-item-wrapper" data-category="seafood">
+                    <div class="tilt-card w-100">
+                        <div class="card-inner"><img src="images/King Crab.jpeg" alt="King Crab">
+                            <h3 data-i18n="sf4_title">أرجل السلطعون الملكي</h3>
+                            <p data-i18n="sf4_desc">مطهوة بالبخار مع زبدة الأعشاب.</p><span class="price">$410</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 menu-item-wrapper" data-category="seafood">
+                    <div class="tilt-card w-100">
+                        <div class="card-inner"><img src="images/Scallops.jpeg" alt="Scallops">
+                            <h3 data-i18n="sf5_title">محار الإسكالوب</h3>
+                            <p data-i18n="sf5_desc">محار بحري طازج مع هريس القرنبيط.</p><span class="price">$170</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 menu-item-wrapper" data-category="seafood">
+                    <div class="tilt-card w-100">
+                        <div class="card-inner"><img src="images/Lobster.jpeg" alt="Lobster">
+                            <h3 data-i18n="sf6_title">لوبستر ثيرميدور</h3>
+                            <p data-i18n="sf6_desc">كركند فرنسي غني بالكريمة والجبن.</p><span class="price">$390</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4 menu-item-wrapper" data-category="desserts">
+                    <div class="tilt-card w-100">
+                        <div class="card-inner"><img src="images/Chocolate.jpeg" alt="Chocolate">
+                            <h3 data-i18n="ds1_title">ماسة الشوكولاتة</h3>
+                            <p data-i18n="ds1_desc">شوكولاتة بلجيكية داكنة مع غبار الذهب.</p><span
+                                class="price">$110</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 menu-item-wrapper" data-category="desserts">
+                    <div class="tilt-card w-100">
+                        <div class="card-inner"><img src="images/Macaron.jpeg" alt="Macaron">
+                            <h3 data-i18n="ds2_title">ماكارون الذهب</h3>
+                            <p data-i18n="ds2_desc">محشو بكريمة الفستق الحلبي الصافي.</p><span class="price">$85</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 menu-item-wrapper" data-category="desserts">
+                    <div class="tilt-card w-100">
+                        <div class="card-inner"><img src="images/Panna Cotta.jpeg" alt="Panna Cotta">
+                            <h3 data-i18n="ds3_title">بانا كوتا الزعفران</h3>
+                            <p data-i18n="ds3_desc">حلوى إيطالية ناعمة بخيوط الزعفران.</p><span class="price">$90</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 menu-item-wrapper" data-category="desserts">
+                    <div class="tilt-card w-100">
+                        <div class="card-inner"><img src="images/Tart.jpeg" alt="Tart">
+                            <h3 data-i18n="ds4_title">تارت التوت الملكي</h3>
+                            <p data-i18n="ds4_desc">عجينة مقرمشة مع توت بري طازج.</p><span class="price">$95</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 menu-item-wrapper" data-category="desserts">
+                    <div class="tilt-card w-100">
+                        <div class="card-inner"><img src="images/Millefeuille.jpeg" alt="Millefeuille">
+                            <h3 data-i18n="ds5_title">ميل فوي الفانيليا</h3>
+                            <p data-i18n="ds5_desc">طبقات هشة من العجين وفانيليا مدغشقر.</p><span
+                                class="price">$105</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 menu-item-wrapper" data-category="desserts">
+                    <div class="tilt-card w-100">
+                        <div class="card-inner"><img src="images/Tiramisu.jpeg" alt="Tiramisu">
+                            <h3 data-i18n="ds6_title">تيراميسو الإسبريسو</h3>
+                            <p data-i18n="ds6_desc">كلاسيكية إيطالية بقهوة مطحونة طازجة.</p><span
+                                class="price">$80</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4 menu-item-wrapper" data-category="drinks">
+                    <div class="tilt-card w-100">
+                        <div class="card-inner"><img src="images/Drink.jpeg" alt="Drink">
+                            <h3 data-i18n="dr1_title">إكسير الزعفران</h3>
+                            <p data-i18n="dr1_desc">مزيج منعش من الزعفران النقي وماء الورد.</p><span
+                                class="price">$65</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 menu-item-wrapper" data-category="drinks">
+                    <div class="tilt-card w-100">
+                        <div class="card-inner"><img src="images/Lemonade.jpeg" alt="Lemonade">
+                            <h3 data-i18n="dr2_title">ليموناضة الورد الشامي</h3>
+                            <p data-i18n="dr2_desc">عصير ليمون طازج مع خلاصة الورد.</p><span class="price">$45</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 menu-item-wrapper" data-category="drinks">
+                    <div class="tilt-card w-100">
+                        <div class="card-inner"><img src="images/Mojito.jpeg" alt="Mojito">
+                            <h3 data-i18n="dr3_title">موهيتو الزمرد</h3>
+                            <p data-i18n="dr3_desc">نعناع طازج ولايم مع لمسة استوائية.</p><span class="price">$55</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 menu-item-wrapper" data-category="drinks">
+                    <div class="tilt-card w-100">
+                        <div class="card-inner"><img src="images/Blue Ocean.jpeg" alt="Blue Ocean">
+                            <h3 data-i18n="dr4_title">المحيط الأزرق</h3>
+                            <p data-i18n="dr4_desc">مشروب غازي منعش بنكهة التوت الأزرق.</p><span
+                                class="price">$60</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 menu-item-wrapper" data-category="drinks">
+                    <div class="tilt-card w-100">
+                        <div class="card-inner"><img src="images/Coffee.jpeg" alt="Coffee">
+                            <h3 data-i18n="dr5_title">قهوة X4 المختصة</h3>
+                            <p data-i18n="dr5_desc">مقطرة ببطء من حبوب كولومبية نادرة.</p><span class="price">$40</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 menu-item-wrapper" data-category="drinks">
+                    <div class="tilt-card w-100">
+                        <div class="card-inner"><img src="images/Sparkling.jpg" alt="Sparkling">
+                            <h3 data-i18n="dr6_title">الفقاعات الفاخرة</h3>
+                            <p data-i18n="dr6_desc">مياه معدنية فوارة مرصعة بالذهب.</p><span class="price">$85</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer py-5 hidden">
+        <div class="container">
+            <div class="footer-top border-bottom border-secondary pb-4">
+                <div class="footer-brand">
+                    <h1 class="logo mb-2">X<span>4</span></h1>
+                    <p class="text-muted m-0" data-i18n="footer_desc">الفخامة ليست خياراً، بل أسلوب حياة.</p>
+                </div>
+                <div class="footer-social">
+                    <a href="#">Instagram</a>
+                    <a href="#">x</a>
+                    <a href="#">LinkedIn</a>
+                </div>
+            </div>
+            <div class="text-center pt-4">
+                <p class="text-muted m-0" data-i18n="footer_copy">© 2026 مطعم X4. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="main.js"></script>
+
+</body>
+
+</html>
